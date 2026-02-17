@@ -1,0 +1,43 @@
+<script>
+  async function login() {
+    const username = document.getElementById("user").value.trim();
+    const password = document.getElementById("pass").value.trim();
+
+    try {
+      const res = await fetch("http://localhost:5000/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        alert("✅ Login successful!");
+        document.getElementById("panel").style.display = "block";
+        loadMessages();
+      } else {
+        alert("❌ Invalid login. Please check username or password.");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("⚠️ Unable to connect to backend. Is the server running?");
+    }
+  }
+
+  async function loadMessages() {
+    const res = await fetch("http://localhost:5000/api/contact");
+    const messages = await res.json();
+    const table = document.getElementById("messages");
+    table.innerHTML = "<tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>";
+    messages.forEach(m => {
+      table.innerHTML += `<tr>
+        <td>${m.name}</td>
+        <td>${m.email}</td>
+        <td>${m.message}</td>
+        <td>${new Date(m.createdAt).toLocaleString()}</td>
+      </tr>`;
+    });
+  }
+</script>
+ 

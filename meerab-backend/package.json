@@ -1,0 +1,16 @@
+{
+  "name": "meerab-backend",
+  "version": "1.0.0",
+  "description": "Backend server for Meerab Enterprises",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.0.3",
+    "cors": "^2.8.5"
+  }
+}
